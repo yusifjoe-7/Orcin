@@ -1,8 +1,9 @@
 mod lexer;
 mod compiler;
+mod parser;
 
 use crate::lexer::scanning::Scanner;
-use crate::compiler::parser;
+use crate::parser::parsing::Parser;
 
 
 
