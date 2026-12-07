@@ -38,6 +38,7 @@ impl Scanner {
             }
             data.next();
         }
+        self.tokens.push(Token::EOF);
       self.tokens
     }
 }

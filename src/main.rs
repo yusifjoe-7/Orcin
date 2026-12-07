@@ -1,6 +1,10 @@
-use crate::lexer::scanning::Scanner;
-
 mod lexer;
+mod compiler;
+
+use crate::lexer::scanning::Scanner;
+use crate::compiler::parser;
+
+
 
 fn main() {
     println!("Hello, world!");
