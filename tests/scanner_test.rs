@@ -14,6 +14,7 @@ use orcin::lexer::tokens::{Token, Value};
             Token::Literals(Value::Int(5)),
             Token::Operators('*'),
             Token::Literals(Value::Int(4)),
+             Token::EOF
         ];
 
         
@@ -34,6 +35,7 @@ use orcin::lexer::tokens::{Token, Value};
             Token::Literals(Value::Int(5)),
             Token::Operators('*'),
             Token::Literals(Value::Int(4)),
+            Token::EOF
         ];
 
         
