@@ -1,13 +1,14 @@
 use std::{iter::Peekable, vec::IntoIter};
+use crate::lexer::tokens::Operation;
 use crate::parser::expression::Expr;
 use crate::{lexer::{scanning::Scanner, tokens::{Token, Value}}};
 
 
-fn infix_binding_power(c:char) -> (f32, f32){
+fn infix_binding_power(c:Operation) -> (f32, f32){
     match c{
-        '+' | '-' => (1.0, 1.1),
-        '*' | '/'  => (2.0, 2.1),
-        _ => panic!("fuck you and your {c}")
+        Operation::Plus | Operation::Minus => (1.0, 1.1),
+        Operation::Star | Operation::Slash  => (2.0, 2.1),
+        _ => panic!("fuck you and your {:?}", c)
     }
 }
 

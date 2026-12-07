@@ -2,7 +2,7 @@ use std::ops::ControlFlow::Continue;
 
 use super::tokens::Value;
 
-use crate::lexer::tokens::Token;
+use crate::lexer::tokens::{Operation, Token};
 
 pub struct Scanner{
      tokens:Vec<Token>,
@@ -25,7 +25,10 @@ impl Scanner {
         
         while let Some(&c) = data.peek() {
             match c {
-                '+'| '-' | '*' | '/'=> self.tokens.push(Token::Operators(c)),
+                '+' => self.tokens.push(Token::Operators(Operation::Plus)),
+                '-' => self.tokens.push(Token::Operators(Operation::Minus)),
+                '*' => self.tokens.push(Token::Operators(Operation::Star)),
+                '/' => self.tokens.push(Token::Operators(Operation::Slash)),
                 '0'..='9' => self.tokens.push(Token::Literals(Value::Int(c.to_digit(10).unwrap() as i32))),
                 ' ' => self.column += 1,
                 '\t' => self.column += 4,

@@ -2,7 +2,7 @@
 pub enum Token{
     Identifiers(String),
     Literals(Value),
-    Operators(char),
+    Operators(Operation),
     EOF,
 }
 
@@ -16,4 +16,12 @@ pub enum Value{
     // Bool(bool),
     // Char(char),
     // Nil
+}
+
+#[derive(Copy, Clone, PartialEq, Debug)]
+pub enum Operation {
+    Plus,
+    Minus,
+    Slash,
+    Star
 }

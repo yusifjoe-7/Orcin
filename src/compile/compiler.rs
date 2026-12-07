@@ -1,4 +1,4 @@
-use crate::{compile::{chunk::Chunk, opcode::{self, Opcode}}, lexer::tokens::Value, parser::{expression::Expr, parsing::Parser}};
+use crate::{compile::{chunk::Chunk, opcode::{self, Opcode}}, lexer::tokens::{Operation, Value}, parser::{expression::Expr::{self, Opration}, parsing::Parser}};
 
 
 
@@ -47,10 +47,10 @@ impl Compiler {
                 }
             }
             match op {
-              '+' => self.handle_plus(),
-               '-' => self.handle_minus(),
-               '*' => self.handle_mul(),
-               '/' => self.handle_div(),
+                Operation::Plus => self.handle_plus(),
+                Operation::Minus => self.handle_minus(),
+                Operation::Star=> self.handle_mul(),
+                Operation::Slash => self.handle_div(),
                _ => panic!("!!!!!!") 
             }
            }

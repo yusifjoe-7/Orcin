@@ -8,11 +8,11 @@ use orcin::lexer::tokens::{Token, Value};
         let result = scanner.scan_tokens(data);
         let ex_result = vec![
             Token::Literals(Value::Int(2)),
-            Token::Operators('+'),
+            Token::Operators(orcin::lexer::tokens::Operation::Plus),
             Token::Literals(Value::Int(2)),
-            Token::Operators('-'),
+            Token::Operators(orcin::lexer::tokens::Operation::Minus),
             Token::Literals(Value::Int(5)),
-            Token::Operators('*'),
+            Token::Operators(orcin::lexer::tokens::Operation::Star),
             Token::Literals(Value::Int(4)),
              Token::EOF
         ];
@@ -29,13 +29,13 @@ use orcin::lexer::tokens::{Token, Value};
         let result = scanner.scan_tokens(data);
         let ex_result = vec![
             Token::Literals(Value::Int(2)),
-            Token::Operators('+'),
+            Token::Operators(orcin::lexer::tokens::Operation::Plus),
             Token::Literals(Value::Int(2)),
-            Token::Operators('-'),
+            Token::Operators(orcin::lexer::tokens::Operation::Minus),
             Token::Literals(Value::Int(5)),
-            Token::Operators('*'),
+            Token::Operators(orcin::lexer::tokens::Operation::Star),
             Token::Literals(Value::Int(4)),
-            Token::EOF
+             Token::EOF
         ];
 
         

@@ -1,8 +1,8 @@
-use crate::lexer::tokens::{Token, Value};
+use crate::lexer::tokens::{Operation, Token, Value};
 
 
 #[derive(Debug, PartialEq)]
 pub enum Expr{
     Atom(Value),
-    Opration(char, Vec<Expr>)
+    Opration(Operation, Vec<Expr>)
 }
