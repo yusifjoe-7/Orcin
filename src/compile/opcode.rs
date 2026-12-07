@@ -7,5 +7,6 @@ pub enum Opcode {
     Add,
     Sub,
     Multiply,
-    Divide
+    Divide,
+    Return
 }

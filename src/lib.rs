@@ -1,3 +1,4 @@
 pub mod lexer;
-pub mod compil;
+pub mod compile;
 pub mod parser;
+pub mod vm;

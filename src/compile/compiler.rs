@@ -1,4 +1,4 @@
-use crate::{compil::opcode::{self, Opcode}, lexer::tokens::Value, parser::{expression::Expr, parsing::Parser}};
+use crate::{compile::{chunk::Chunk, opcode::{self, Opcode}}, lexer::tokens::Value, parser::{expression::Expr, parsing::Parser}};
 
 
 
@@ -35,7 +35,7 @@ impl Compiler {
         self.code.push(self.Values.len() - 1);
     }
 
-    pub fn handle(&mut self, ast: Expr){
+    fn handle(&mut self, ast: Expr){
         match ast {
            Expr::Atom(v) => self.handle_number(v),
            Expr::Opration(op, e) => {
@@ -56,11 +56,22 @@ impl Compiler {
            }
         }
     }
+    pub fn compile(&mut self, ast: Expr){
+        self.handle(ast);
+        self.code.push(Opcode::Return as usize);
+    }
     pub fn get_code(&self) -> &Vec<usize>{
         &self.code
     }
     pub fn get_Value(&self) -> &Vec<Value>{
         &self.Values
+    }
+
+    pub fn get_chunk(mut self) -> Chunk{
+        Chunk{
+            code: self.code,
+            Values: self.Values
+        }
     }
     
 }

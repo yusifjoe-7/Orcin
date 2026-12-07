@@ -1,9 +1,12 @@
 mod lexer;
-mod compil;
+mod compile;
 mod parser;
 
-use crate::lexer::scanning::Scanner;
-use crate::parser::parsing::Parser;
+use orcin::compile::compiler::Compiler;
+use orcin::vm::virtual_machine::VM;
+
+use orcin::lexer::scanning::Scanner;
+use orcin::parser::parsing::Parser;
 
 
 
@@ -19,5 +22,15 @@ fn main() {
     let mut p = Parser::new(String::from("1+2*3-2"));
     
 
-    dbg!(p.expression(0.0));
+    let ast = dbg!(p.expression(0.0));
+
+    let mut c = Compiler::new();
+    c.compile(ast);
+
+    let mut vm = VM::new(c.get_chunk());
+
+
+    vm.run();
+
+
 }
