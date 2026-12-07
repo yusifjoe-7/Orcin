@@ -1,5 +1,5 @@
 mod lexer;
-mod compiler;
+mod compil;
 mod parser;
 
 use crate::lexer::scanning::Scanner;
@@ -15,4 +15,9 @@ fn main() {
     let result = scanner.scan_tokens(data);
 
     dbg!(result);
+
+    let mut p = Parser::new(String::from("1+2*3-2"));
+    
+
+    dbg!(p.expression(0.0));
 }

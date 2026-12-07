@@ -1,0 +1,66 @@
+use crate::{compil::opcode::{self, Opcode}, lexer::tokens::Value, parser::{expression::Expr, parsing::Parser}};
+
+
+
+pub struct Compiler{
+    code: Vec<usize>,
+    Values: Vec<Value>,
+}
+
+
+
+impl Compiler {
+    
+    pub fn new() -> Self{
+        Compiler { code: Vec::new(), Values: Vec::new()}
+    }
+
+    fn handle_plus(&mut self){
+        self.code.push(Opcode::Add as usize);
+    }
+    fn handle_minus(&mut self){
+        self.code.push(Opcode::Sub as usize);
+    }
+    fn handle_mul(&mut self){
+        self.code.push(Opcode::Multiply as usize);
+    }
+    fn handle_div(&mut self){
+        self.code.push(Opcode::Divide as usize);
+    }
+
+
+    fn handle_number(&mut self, v:Value){
+        self.code.push(Opcode::Constant as usize);
+        self.Values.push(v);
+        self.code.push(self.Values.len() - 1);
+    }
+
+    pub fn handle(&mut self, ast: Expr){
+        match ast {
+           Expr::Atom(v) => self.handle_number(v),
+           Expr::Opration(op, e) => {
+            for i in e  {
+                if let Expr::Atom(b) = i{
+                    self.handle_number(b);
+                }else {
+                    self.handle(i); 
+                }
+            }
+            match op {
+              '+' => self.handle_plus(),
+               '-' => self.handle_minus(),
+               '*' => self.handle_mul(),
+               '/' => self.handle_div(),
+               _ => panic!("!!!!!!") 
+            }
+           }
+        }
+    }
+    pub fn get_code(&self) -> &Vec<usize>{
+        &self.code
+    }
+    pub fn get_Value(&self) -> &Vec<Value>{
+        &self.Values
+    }
+    
+}

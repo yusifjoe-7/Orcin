@@ -1,3 +1,3 @@
 pub mod lexer;
-pub mod compiler;
+pub mod compil;
 pub mod parser;
