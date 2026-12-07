@@ -112,7 +112,7 @@ struct Rectangle {
 
 ### Class
 
-```go
+```py
 class User {
     id: Int,
     username: String

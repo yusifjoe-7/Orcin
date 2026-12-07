@@ -1,0 +1,42 @@
+use orcin::lexer::scanning::Scanner;
+use orcin::lexer::tokens::{Token, Value};
+
+    #[test]
+    fn test1(){
+        let data = "2+2- 5*4";
+        let scanner = Scanner::new();
+        let result = scanner.scan_tokens(data);
+        let ex_result = vec![
+            Token::Literals(Value::Int(2)),
+            Token::Operators('+'),
+            Token::Literals(Value::Int(2)),
+            Token::Operators('-'),
+            Token::Literals(Value::Int(5)),
+            Token::Operators('*'),
+            Token::Literals(Value::Int(4)),
+        ];
+
+        
+
+        assert_eq!(result, ex_result);
+    }
+
+    #[test]
+    fn test2(){
+        let data = "2+\r2- 5*4";
+        let scanner = Scanner::new();
+        let result = scanner.scan_tokens(data);
+        let ex_result = vec![
+            Token::Literals(Value::Int(2)),
+            Token::Operators('+'),
+            Token::Literals(Value::Int(2)),
+            Token::Operators('-'),
+            Token::Literals(Value::Int(5)),
+            Token::Operators('*'),
+            Token::Literals(Value::Int(4)),
+        ];
+
+        
+
+        assert_eq!(result, ex_result);
+    }

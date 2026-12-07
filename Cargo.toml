@@ -3,4 +3,13 @@ name = "Orcin"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+name = "orcin"
+path = "src/lib.rs"
+
+[[bin]]
+name = "orcin"
+path = "src/main.rs"
+
+
 [dependencies]
