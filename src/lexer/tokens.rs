@@ -23,5 +23,7 @@ pub enum Operation {
     Plus,
     Minus,
     Slash,
-    Star
+    Star,
+    LParen,
+    RParen
 }

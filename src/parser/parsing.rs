@@ -26,11 +26,17 @@ impl Parser {
     pub fn expression (&mut self, min_bp:f32) -> Expr{
         let mut l = match self.tokens.next() {
            Some(Token::Literals(x)) => Expr::Atom(x),
+           Some(Token::Operators(Operation::LParen))=> {
+                let lhs = self.expression(0.0);
+                assert_eq!(self.tokens.next().unwrap(), Token::Operators(Operation::RParen));
+                lhs
+           },
            t => panic!("Bad Token {:?}", t)
         };
         loop{
             let op = match self.tokens.peek() {
-                Some(Token::EOF) => return l,
+                Some(Token::EOF) => break,
+                Some(Token::Operators(Operation::RParen)) => break,
                 Some(Token::Operators(x)) => *x,
                 t => panic!("Bad Token {:?}", t)  
             };

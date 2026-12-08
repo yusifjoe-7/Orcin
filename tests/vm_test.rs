@@ -39,5 +39,62 @@ fn test7() {
         Some(Value::Int(4))
     )
     
+}
+
+#[test]
+fn test8() {
+    let mut c = Compiler::new();
+    let mut p = Parser::new(String::from("(1+1)*3"));
+
+    c.compile(p.expression(0.0));
+
+
+    let mut vm = VM::new(c.get_chunk());
+
+
+    assert_eq!(
+        vm.run(),
+        Some(Value::Int(6))
+    )
+    
+}
+
+
+#[test]
+fn test9() {
+    let mut c = Compiler::new();
+    let mut p = Parser::new(String::from("(1+1*3)"));
+
+    c.compile(p.expression(0.0));
+
+
+    let mut vm = VM::new(c.get_chunk());
+
+
+    assert_eq!(
+        vm.run(),
+        Some(Value::Int(4))
+    )
+    
+
+}
+
+
+#[test]
+fn test10() {
+    let mut c = Compiler::new();
+    let mut p = Parser::new(String::from("1+1*3-(1+1)"));
+
+    c.compile(p.expression(0.0));
+
+
+    let mut vm = VM::new(c.get_chunk());
+
+
+    assert_eq!(
+        vm.run(),
+        Some(Value::Int(2))
+    )
+    
 
 }

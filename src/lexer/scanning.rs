@@ -37,6 +37,9 @@ impl Scanner {
                     data.next();
                     continue;
                 },
+
+                '(' => self.tokens.push(Token::Operators(Operation::LParen)),
+                ')' => self.tokens.push(Token::Operators(Operation::RParen)),
                 _ => panic!("unkown token {c}")
             }
             data.next();
