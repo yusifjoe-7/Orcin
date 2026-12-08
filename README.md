@@ -13,6 +13,7 @@ This project is developed as a learning experience, with each component being im
 ```rust
 pub enum Value {
     Int(i32),
+    Float(f64),
     Bool(bool),
 }
 ```
