@@ -23,7 +23,7 @@ impl Scanner {
     pub fn scan_tokens(mut self, data: &str) -> Vec<Token>{
         let mut data = data.chars().peekable();
         
-        while let Some(&c) = data.peek() {
+        while let Some(c) = data.next() {
             match c {
                 '+' => self.tokens.push(Token::Operators(Operation::Plus)),
                 '-' => self.tokens.push(Token::Operators(Operation::Minus)),
@@ -33,30 +33,32 @@ impl Scanner {
                 ' ' => self.column += 1,
                 '\t' => self.column += 4,
                 '\n' => self.line += 1,
-                '\r' => {
-                    data.next();
-                    continue;
-                },
 
                 '=' => {
                     if let Some(x) = data.next() {
                         match x {
                            '=' => self.tokens.push(Token::Operators(Operation::DouEqual)), 
-                           '!' => self.tokens.push(Token::Operators(Operation::NotEqual)),
                            _ => continue
                         }
                     }
                 },
+                '!' => {if let Some(x) = data.next() {
+                        match x {
+                           '=' => self.tokens.push(Token::Operators(Operation::NotEqual)), 
+                           _ => continue
+                        }}},
 
                 '<' => {if let Some(x) = data.next() {
                         match x {
                            '=' => self.tokens.push(Token::Operators(Operation::LessEqual)), 
-                           _ => continue
+                           _ => { self.tokens.push(Token::Operators(Operation::Less));
+                            continue}
                         }}},
                 '>' => {if let Some(x) = data.next() {
                         match x {
                            '=' => self.tokens.push(Token::Operators(Operation::MoreEqual)), 
-                           _ => continue
+                           _ => { self.tokens.push(Token::Operators(Operation::More));
+                            continue}
                         }}},
                     
 
@@ -65,7 +67,6 @@ impl Scanner {
                 ')' => self.tokens.push(Token::Operators(Operation::RParen)),
                 _ => panic!("unkown token {c}")
             }
-            data.next();
         }
         self.tokens.push(Token::EOF);
       self.tokens

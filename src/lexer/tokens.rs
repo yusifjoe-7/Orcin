@@ -11,9 +11,9 @@ pub enum Token{
 pub enum Value{
     Int(i32),
     // Long(i64),
-    // Floor(f64),
+    // Float(f64),
     // String(String),
-    // Bool(bool),
+    Bool(bool),
     // Char(char),
     // Nil
 }
@@ -30,5 +30,7 @@ pub enum Operation {
     DouEqual,
     NotEqual,
     LessEqual,
-    MoreEqual
+    MoreEqual,
+    Less,
+    More
 }

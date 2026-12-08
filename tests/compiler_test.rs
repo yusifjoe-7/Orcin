@@ -53,4 +53,24 @@ fn test5() {
 );
 }
 
+#[test]
+fn equal_cmp1() {
+    let mut c = Compiler::new();
+    let mut p = Parser::new(String::from("3 == 1"));
+
+    c.compile(p.expression(0.0));
+
+
+    
+   assert_eq!(
+    c.get_code(),
+    &vec![
+        Opcode::Constant as usize, 0,   // push 3
+        Opcode::Constant as usize, 1,   // push 1
+        Opcode::DouEqualCmp as usize, // == 
+        Opcode::Return as usize  
+    ]
+);
+}
+
 

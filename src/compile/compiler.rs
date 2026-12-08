@@ -35,6 +35,30 @@ impl Compiler {
         self.code.push(self.Values.len() - 1);
     }
 
+    fn handle_dou_cmp(&mut self){
+        self.code.push(Opcode::DouEqualCmp as usize);
+    }
+
+    fn handle_not_cmp(&mut self){
+        self.code.push(Opcode::NotEqualCmp as usize);
+    }
+
+    fn handle_less_equal_cmp(&mut self){
+        self.code.push(Opcode::LessEqualCmp as usize);
+    }
+
+    fn handle_more_equal_cmp(&mut self){
+        self.code.push(Opcode::MoreEqualCmp as usize);
+    }
+
+    fn handle_less_cmp(&mut self){
+        self.code.push(Opcode::LessCmp as usize);
+    }
+
+    fn handle_more_cmp(&mut self){
+        self.code.push(Opcode::MoreCmp as usize);
+    }
+
     fn handle(&mut self, ast: Expr){
         match ast {
            Expr::Atom(v) => self.handle_number(v),
@@ -51,6 +75,12 @@ impl Compiler {
                 Operation::Minus => self.handle_minus(),
                 Operation::Star=> self.handle_mul(),
                 Operation::Slash => self.handle_div(),
+                Operation::DouEqual => self.code.push(Opcode::DouEqualCmp as usize),
+                Operation::NotEqual => self.code.push(Opcode::NotEqualCmp as usize),
+                Operation::LessEqual => self.code.push(Opcode::LessEqualCmp as usize),
+                Operation::MoreEqual => self.code.push(Opcode::MoreEqualCmp as usize),
+                Operation::Less => self.code.push(Opcode::LessCmp as usize),
+                Operation::More => self.code.push(Opcode::MoreCmp as usize),
                _ => panic!("!!!!!!") 
             }
            }

@@ -13,24 +13,26 @@ use orcin::parser::parsing::Parser;
 fn main() {
     println!("Hello, world!");
 
-    let data = "2+2-5*4";
-    let scanner = Scanner::new();
-    let result = scanner.scan_tokens(data);
+    // let data = "2+2-5*4";
+    // let scanner = Scanner::new();
+    // let result = scanner.scan_tokens(data);
 
-    dbg!(result);
+    // dbg!(result);
 
-    let mut p = Parser::new(String::from("1+2*3-2"));
+    let mut p = Parser::new(String::from("1!=2"));
+    dbg!(&p.tokens);
     
 
     let ast = dbg!(p.expression(0.0));
 
     let mut c = Compiler::new();
     c.compile(ast);
+    
+    dbg!("The code:", c.get_code());
 
     let mut vm = VM::new(c.get_chunk());
 
-
-    vm.run();
+    dbg!(vm.run());
 
 
 }

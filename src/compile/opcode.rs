@@ -8,5 +8,13 @@ pub enum Opcode {
     Sub,
     Multiply,
     Divide,
+
+    DouEqualCmp,
+    NotEqualCmp,
+    LessEqualCmp,
+    MoreEqualCmp,
+    LessCmp,
+    MoreCmp,
+
     Return
 }

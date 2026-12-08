@@ -6,14 +6,17 @@ use crate::{lexer::{scanning::Scanner, tokens::{Token, Value}}};
 
 fn infix_binding_power(c:Operation) -> (f32, f32){
     match c{
-        Operation::Plus | Operation::Minus => (1.0, 1.1),
-        Operation::Star | Operation::Slash  => (2.0, 2.1),
+        Operation::DouEqual | Operation::NotEqual => (1.0, 1.1),
+        Operation::MoreEqual | Operation::LessEqual => (2.0, 2.1),
+        Operation::More | Operation::Less => (3.0, 3.1),
+        Operation::Plus | Operation::Minus => (4.0, 4.1),
+        Operation::Star | Operation::Slash  => (5.0, 5.1),
         _ => panic!("fuck you and your {:?}", c)
     }
 }
 
 pub struct Parser {
-    tokens: Peekable<IntoIter<Token>>,
+    pub tokens: Peekable<IntoIter<Token>>,
 }
 
 impl Parser {
@@ -33,6 +36,7 @@ impl Parser {
            },
            t => panic!("Bad Token {:?}", t)
         };
+        
         loop{
             let op = match self.tokens.peek() {
                 Some(Token::EOF) => break,
