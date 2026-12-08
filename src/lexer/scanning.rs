@@ -1,4 +1,3 @@
-use std::ops::ControlFlow::Continue;
 
 use super::tokens::Value;
 
@@ -19,7 +18,20 @@ impl Scanner {
                 line: 0,
                 column: 0,
             }
+        } 
+
+    fn numbs(&mut self, d:String){
+        if d.contains('.'){
+            self.tokens.push(
+                Token::Literals(Value::Float(d.parse::<f64>().unwrap()))
+            );
+        }else {
+            self.tokens.push(
+                Token::Literals(Value::Int(d.parse::<i32>().unwrap()))
+            );
         }
+    }
+
     pub fn scan_tokens(mut self, data: &str) -> Vec<Token>{
         let mut data = data.chars().peekable();
         
@@ -29,7 +41,13 @@ impl Scanner {
                 '-' => self.tokens.push(Token::Operators(Operation::Minus)),
                 '*' => self.tokens.push(Token::Operators(Operation::Star)),
                 '/' => self.tokens.push(Token::Operators(Operation::Slash)),
-                '0'..='9' => self.tokens.push(Token::Literals(Value::Int(c.to_digit(10).unwrap() as i32))),
+                '0'..='9' => {
+                    let mut buf = String::from(c);
+                    while let Some(c) = data.next_if(|c| c.is_ascii_digit() ||  c == &'.') {
+                        buf.push(c);
+                    }
+                    self.numbs(buf);
+                },
                 ' ' => self.column += 1,
                 '\t' => self.column += 4,
                 '\n' => self.line += 1,

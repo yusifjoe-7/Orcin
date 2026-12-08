@@ -11,7 +11,7 @@ pub enum Token{
 pub enum Value{
     Int(i32),
     // Long(i64),
-    // Float(f64),
+    Float(f64),
     // String(String),
     Bool(bool),
     // Char(char),

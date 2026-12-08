@@ -51,72 +51,120 @@ impl VM {
         self.stack.push(v);
     }
 
-    fn add(a: i32, b: i32) -> Value {
-        Value::Int(a + b)
+    fn add(a: Value, b: Value) -> Value {
+    match (a, b) {
+        (Value::Int(a), Value::Int(b)) => Value::Int(a + b),
+
+        (Value::Float(a), Value::Float(b)) => Value::Float(a + b),
+
+        (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 + b),
+
+        (Value::Float(a), Value::Int(b)) => Value::Float(a + b as f64),
+        e => panic!("Wrong Value: {:?}", e)
+    }
+}
+
+    fn div(a: Value, b: Value) -> Value {
+        match (a, b) {
+            (Value::Int(a), Value::Int(b)) => Value::Int(a / b),
+            (Value::Float(a), Value::Float(b)) => Value::Float(a / b),
+            (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 / b),
+            (Value::Float(a), Value::Int(b)) => Value::Float(a / b as f64),
+            e => panic!("Wrong Value: {:?}", e)
+        }
     }
 
-    fn div(a: i32, b: i32) -> Value {
-        Value::Int(a / b)
+    fn mul(a: Value, b: Value) -> Value {
+        match (a, b) {
+            (Value::Int(a), Value::Int(b)) => Value::Int(a * b),
+            (Value::Float(a), Value::Float(b)) => Value::Float(a * b),
+            (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 * b),
+            (Value::Float(a), Value::Int(b)) => Value::Float(a * b as f64),
+            e => panic!("Wrong Value: {:?}", e)
+        }
     }
 
-    fn mul(a: i32, b: i32) -> Value {
-        Value::Int(a * b)
+    fn sub(a: Value, b: Value) -> Value {
+        match (a, b) {
+            (Value::Int(a), Value::Int(b)) => Value::Int(a - b),
+            (Value::Float(a), Value::Float(b)) => Value::Float(a - b),
+            (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 - b),
+            (Value::Float(a), Value::Int(b)) => Value::Float(a - b as f64),
+            e => panic!("Wrong Value: {:?}", e)
+        }
     }
 
-    fn sub(a: i32, b: i32) -> Value {
-        Value::Int(a - b)
+
+    fn equal_cmp(a: Value, b: Value) -> Value {
+    match (a, b) {
+        (Value::Int(a), Value::Int(b)) => Value::Bool(a == b),
+        (Value::Float(a), Value::Float(b)) => Value::Bool(a == b),
+        (Value::Int(a), Value::Float(b)) => Value::Bool(a as f64 == b),
+        (Value::Float(a), Value::Int(b)) => Value::Bool(a == b as f64),
+        _ => panic!("Invalid operands for equality comparison"),
     }
+}
 
-
-    // fn add(a: f64, b: f64) -> Value {
-    //     Value::Int(a + b)
-    // }
-
-    // fn div(a: i32, b: i32) -> Value {
-    //     Value::Int(a / b)
-    // }
-
-    // fn mul(a: i32, b: i32) -> Value {
-    //     Value::Int(a * b)
-    // }
-
-    // fn sub(a: i32, b: i32) -> Value {
-    //     Value::Int(a - b)
-    // }
-
-
-    fn equal_cmp<T: PartialEq>(a: T, b: T) -> Value {
-        Value::Bool(a == b)
+fn not_equal_cmp(a: Value, b: Value) -> Value {
+    match (a, b) {
+        (Value::Int(a), Value::Int(b)) => Value::Bool(a != b),
+        (Value::Float(a), Value::Float(b)) => Value::Bool(a != b),
+        (Value::Int(a), Value::Float(b)) => Value::Bool(a as f64 != b),
+        (Value::Float(a), Value::Int(b)) => Value::Bool(a != b as f64),
+        _ => panic!("Invalid operands for inequality comparison"),
     }
+}
 
-    fn not_equal_cmp<T: PartialEq>(a: T, b: T) -> Value {
-       Value::Bool(a != b)
+fn less_equal_cmp(a: Value, b: Value) -> Value {
+    match (a, b) {
+        (Value::Int(a), Value::Int(b)) => Value::Bool(a <= b),
+        (Value::Float(a), Value::Float(b)) => Value::Bool(a <= b),
+        (Value::Int(a), Value::Float(b)) => Value::Bool((a as f64) <= b),
+        (Value::Float(a), Value::Int(b)) => Value::Bool(a <= b as f64),
+        _ => panic!("Invalid operands for less-equal comparison"),
     }
+}
 
-    fn less_equal_cmp<T: Num + PartialOrd>(a: T, b: T) -> Value {
-       Value::Bool(a <= b)
+fn more_equal_cmp(a: Value, b: Value) -> Value {
+    match (a, b) {
+        (Value::Int(a), Value::Int(b)) => Value::Bool(a >= b),
+        (Value::Float(a), Value::Float(b)) => Value::Bool(a >= b),
+        (Value::Int(a), Value::Float(b)) => Value::Bool((a as f64) >= b),
+        (Value::Float(a), Value::Int(b)) => Value::Bool(a >= b as f64),
+        _ => panic!("Invalid operands for greater-equal comparison"),
     }
-    fn more_equal_cmp<T: Num + PartialOrd>(a: T, b: T) -> Value {
-        Value::Bool(a >= b)
-    }
+}
 
-     fn less_cmp<T: Num + PartialOrd>(a: T, b: T) -> Value {
-        Value::Bool(a < b)
+fn less_cmp(a: Value, b: Value) -> Value {
+    match (a, b) {
+        (Value::Int(a), Value::Int(b)) => Value::Bool(a < b),
+        (Value::Float(a), Value::Float(b)) => Value::Bool(a < b),
+        (Value::Int(a), Value::Float(b)) => Value::Bool((a as f64) < b),
+        (Value::Float(a), Value::Int(b)) => Value::Bool(a < b as f64),
+        _ => panic!("Invalid operands for less-than comparison"),
     }
-     fn more_cmp<T: Num + PartialOrd>(a: T, b: T) -> Value {
-       Value::Bool(a > b)
+}
+
+fn more_cmp(a: Value, b: Value) -> Value {
+    match (a, b) {
+        (Value::Int(a), Value::Int(b)) => Value::Bool(a > b),
+        (Value::Float(a), Value::Float(b)) => Value::Bool(a > b),
+        (Value::Int(a), Value::Float(b)) => Value::Bool((a as f64) > b),
+        (Value::Float(a), Value::Int(b)) => Value::Bool(a > b as f64),
+        _ => panic!("Invalid operands for greater-than comparison"),
     }
+}
 
     
 
 
-    fn handle_exp_op(& mut self, thefun: fn(i32, i32) -> Value){
+    fn handle_exp_op(& mut self, thefun: fn(Value, Value) -> Value){
         let p1 = self.stack.pop();
         let p2 = self.stack.pop();
         p1.unwrap();
         p2.unwrap();
         match (p1, p2) {
-            (Some(Value::Int(x)), Some(Value::Int(y)),) =>self.stack.push(thefun(y , x)),
+            (Some(x), Some(y),) =>self.stack.push(thefun(y , x)),
             _ => panic!("shit")
 
         }

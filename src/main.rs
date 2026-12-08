@@ -33,13 +33,13 @@ fn run(data: String){
 
 fn main() {
 
-    // let data = "2+2-5*4";
+    // let data = "2.1 < 2";
     // let scanner = Scanner::new();
     // let result = scanner.scan_tokens(data);
 
     // dbg!(result);
 
-    // let mut p = Parser::new(String::from("1!=2"));
+    // let mut p = Parser::new(String::from("1.1 > 1"));
     // dbg!(&p.tokens);
     
 

@@ -151,3 +151,41 @@ fn test13() {
     )
     
 }
+
+
+#[test]
+fn test14() {
+    let mut c = Compiler::new();
+    let mut p = Parser::new(String::from("34.1 < 25.3"));
+
+    c.compile(p.expression(0.0));
+
+
+    let mut vm = VM::new(c.get_chunk());
+
+
+    assert_eq!(
+        vm.run(),
+        Some(Value::Bool(false))
+    )
+    
+}
+
+
+#[test]
+fn test15() {
+    let mut c = Compiler::new();
+    let mut p = Parser::new(String::from("30 + 23"));
+
+    c.compile(p.expression(0.0));
+
+
+    let mut vm = VM::new(c.get_chunk());
+
+
+    assert_eq!(
+        vm.run(),
+        Some(Value::Int(30 + 23))
+    )
+    
+}
