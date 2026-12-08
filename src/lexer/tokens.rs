@@ -25,5 +25,10 @@ pub enum Operation {
     Slash,
     Star,
     LParen,
-    RParen
+    RParen,
+    Equal,
+    DouEqual,
+    NotEqual,
+    LessEqual,
+    MoreEqual
 }

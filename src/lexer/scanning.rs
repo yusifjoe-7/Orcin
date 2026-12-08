@@ -38,6 +38,29 @@ impl Scanner {
                     continue;
                 },
 
+                '=' => {
+                    if let Some(x) = data.next() {
+                        match x {
+                           '=' => self.tokens.push(Token::Operators(Operation::DouEqual)), 
+                           '!' => self.tokens.push(Token::Operators(Operation::NotEqual)),
+                           _ => continue
+                        }
+                    }
+                },
+
+                '<' => {if let Some(x) = data.next() {
+                        match x {
+                           '=' => self.tokens.push(Token::Operators(Operation::LessEqual)), 
+                           _ => continue
+                        }}},
+                '>' => {if let Some(x) = data.next() {
+                        match x {
+                           '=' => self.tokens.push(Token::Operators(Operation::MoreEqual)), 
+                           _ => continue
+                        }}},
+                    
+
+
                 '(' => self.tokens.push(Token::Operators(Operation::LParen)),
                 ')' => self.tokens.push(Token::Operators(Operation::RParen)),
                 _ => panic!("unkown token {c}")
