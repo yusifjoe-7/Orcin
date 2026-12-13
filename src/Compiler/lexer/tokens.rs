@@ -16,7 +16,6 @@ pub enum TokenKind{
     EOF,
 }
 
-
 #[derive(Copy, Clone, PartialEq, Debug)]
 pub enum Value{
     Int(i32),
@@ -27,6 +26,7 @@ pub enum Value{
     // Nil
 }
 
+#[repr(u8)]
 #[derive(Copy, Clone, PartialEq, Debug)]
 pub enum Operation {
     Plus,

@@ -1,76 +1,48 @@
 
 
-use std::io::{self, Write};
-use std::process::exit;
+use std::fs;
+use std::io;
 
 
 use clap;
+use inkwell::context::Context;
+use orcin::Compiler;
+use orcin::Compiler::code_gen::master::CodeGenerator;
+use orcin::Compiler::parser::parsing::Parser;
 
 #[derive(clap::Parser, Debug)]
 struct Cli {
-    file_name: Option<String>,
+    file_name: String,
 }
 
 
 
-// fn run(data: String){
-//     let mut p = Parser::new(data);
-//     let ast = p.expression(0.0);
-//     let mut c = Compiler::new();
-
-//     c.compile(ast);
-
-//     let mut vm = VM::new(c.get_chunk());
-
-//     println!("{:?}", vm.run());
-// }
-
-
-
-fn main() {
-
-    // let data = "2.1 < 2";
-    // let scanner = Scanner::new();
-    // let result = scanner.scan_tokens(data);
-
-    // dbg!(result);
-
-    // let mut p = Parser::new(String::from("1.1 > 1"));
-    // dbg!(&p.tokens);
-    
-
-    // let ast = dbg!(p.expression(0.0));
-
-    // let mut c = Compiler::new();
-    // c.compile(ast);
-    
-    // dbg!("The code:", c.get_code());
-
-    // let mut vm = VM::new(c.get_chunk());
-
-    // dbg!(vm.run());
+fn main() -> io::Result<()> {
 
 
 
 
-    // let cli = <Cli as clap::Parser>::parse();
 
-    // if let Some(x) = cli.file_name {
-    //     println!("not suppoerted yet");
-    // }else{
-    //     loop {
-    //         print!("Orcin > ");
-    //         io::stdout().flush().unwrap();
-    //         let mut input = String::new();
-    //         io::stdin()
-    //         .read_line(&mut input)
-    //         .expect("Failed to read line");
-    //         if input == "exit\n" {
-    //             exit(0);
-    //         }
-    //         run(input);
-    //     }
-    // }
+    let cli = <Cli as clap::Parser>::parse();
+
+
+    let data = fs::read_to_string(cli.file_name)?;
+
+
+    let main_context = Context::create();
+
+    let compiler = CodeGenerator::new(&main_context, "main");
+
+    let mut parser = Parser::new(data);
+    let AST = parser.expression(0.0);
+    let result = compiler.compile(&AST);
+
+    dbg!(result);
+
+    Ok(())
+
+
+
 
 
 }
