@@ -1,5 +1,15 @@
+
 #[derive(Debug, PartialEq)]
-pub enum Token{
+pub struct  Token{
+    pub kind: TokenKind,
+    pub line: usize,
+    pub column: usize
+}
+
+
+
+#[derive(Debug, PartialEq)]
+pub enum TokenKind{
     Identifiers(String),
     Literals(Value),
     Operators(Operation),
@@ -12,7 +22,6 @@ pub enum Value{
     Int(i32),
     // Long(i64),
     Float(f64),
-    // String(String),
     Bool(bool),
     // Char(char),
     // Nil

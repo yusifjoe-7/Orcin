@@ -6,7 +6,6 @@ This project is developed as a learning experience, with each component being im
 - Operator precedence.
 - Parenthesized expressions.
 - Comparison operations.
-- Integer (`i32`) and Boolean values.
 
 ## Supported Value Types
 

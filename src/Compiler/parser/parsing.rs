@@ -1,0 +1,73 @@
+use std::{iter::Peekable, vec::IntoIter};
+use crate::Compiler::lexer::tokens::{Operation, TokenKind};
+use crate::Compiler::parser::expression::Expr;
+use crate::Compiler::{lexer::{scanning::Scanner, tokens::{Token, Value}}};
+
+
+fn infix_binding_power(c:Operation) -> (f32, f32){
+    match c{
+        Operation::DouEqual | Operation::NotEqual => (1.0, 1.1),
+        Operation::MoreEqual | Operation::LessEqual => (2.0, 2.1),
+        Operation::More | Operation::Less => (3.0, 3.1),
+        Operation::Plus | Operation::Minus => (4.0, 4.1),
+        Operation::Star | Operation::Slash  => (5.0, 5.1),
+        _ => panic!("fuck you and your {:?}", c)
+    }
+}
+
+pub struct Parser {
+    pub tokens: Peekable<IntoIter<Token>>,
+}
+
+impl Parser {
+    pub fn new(data: String) -> Self {
+        Parser {
+            tokens: Scanner::new().scan_tokens(&data).into_iter().peekable()
+        }
+    }
+
+    pub fn expression (&mut self, min_bp:f32) -> Expr{
+
+
+
+            let mut l = match self.tokens.next().map(|t| t.kind) {
+           Some(TokenKind::Literals(value)) => Expr::Atom(value),
+           Some(TokenKind::Operators(Operation::LParen))=> {
+                let lhs = self.expression(0.0);
+                assert_eq!(self.tokens.next().unwrap().kind, TokenKind::Operators(Operation::RParen));
+                lhs
+           },
+           t => panic!("Bad Token {:?}", t)
+        };
+
+        loop{
+            let op = match self.tokens.peek().map(|t| &t.kind) {
+                Some(TokenKind::EOF) => break,
+                Some(TokenKind::Operators(Operation::RParen)) => break,
+                Some(TokenKind::Operators(x)) => x,
+                t => panic!("Bad Token 2 {:?}", t)
+            };
+            
+            let (l_bp, r_bp) = infix_binding_power(*op);
+            if l_bp < min_bp {
+                break;
+            }
+            let op = match self.tokens.next().map(|f| f.kind) {
+                Some(TokenKind::Operators(x)) => x,
+                _ => unreachable!("how do you get here !?")
+            };
+            let r = self.expression(r_bp);
+            l = Expr::Binary {
+                left: Box::new(l),
+                op,
+                right: Box::new(r),
+            };
+
+        };
+        l
+
+
+        
+    }
+
+}

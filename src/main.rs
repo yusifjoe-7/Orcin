@@ -1,13 +1,9 @@
-mod lexer;
-mod compile;
-mod parser;
+
 
 use std::io::{self, Write};
 use std::process::exit;
 
-use orcin::compile::compiler::Compiler;
-use orcin::vm::virtual_machine::VM;
-use orcin::parser::parsing::Parser;
+
 use clap;
 
 #[derive(clap::Parser, Debug)]
@@ -17,17 +13,17 @@ struct Cli {
 
 
 
-fn run(data: String){
-    let mut p = Parser::new(data);
-    let ast = p.expression(0.0);
-    let mut c = Compiler::new();
+// fn run(data: String){
+//     let mut p = Parser::new(data);
+//     let ast = p.expression(0.0);
+//     let mut c = Compiler::new();
 
-    c.compile(ast);
+//     c.compile(ast);
 
-    let mut vm = VM::new(c.get_chunk());
+//     let mut vm = VM::new(c.get_chunk());
 
-    println!("{:?}", vm.run());
-}
+//     println!("{:?}", vm.run());
+// }
 
 
 
@@ -57,24 +53,24 @@ fn main() {
 
 
 
-    let cli = <Cli as clap::Parser>::parse();
+    // let cli = <Cli as clap::Parser>::parse();
 
-    if let Some(x) = cli.file_name {
-        println!("not suppoerted yet");
-    }else{
-        loop {
-            print!("Orcin > ");
-            io::stdout().flush().unwrap();
-            let mut input = String::new();
-            io::stdin()
-            .read_line(&mut input)
-            .expect("Failed to read line");
-            if input == "exit\n" {
-                exit(0);
-            }
-            run(input);
-        }
-    }
+    // if let Some(x) = cli.file_name {
+    //     println!("not suppoerted yet");
+    // }else{
+    //     loop {
+    //         print!("Orcin > ");
+    //         io::stdout().flush().unwrap();
+    //         let mut input = String::new();
+    //         io::stdin()
+    //         .read_line(&mut input)
+    //         .expect("Failed to read line");
+    //         if input == "exit\n" {
+    //             exit(0);
+    //         }
+    //         run(input);
+    //     }
+    // }
 
 
 }
