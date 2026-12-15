@@ -32,6 +32,7 @@ impl Parser {
 
             let mut l = match self.tokens.next().map(|t| t.kind) {
            Some(TokenKind::Literals(value)) => Expr::Literals(value),
+           Some(TokenKind::Identifiers(s)) => Expr::Identifiers(s),
            Some(TokenKind::Operators(Operation::LParen))=> {
                 let lhs = self.expression(0.0);
                 assert_eq!(self.tokens.next().unwrap().kind, TokenKind::Operators(Operation::RParen));
@@ -52,8 +53,13 @@ impl Parser {
                         let mut the_args = Vec::new();
 
 
-                        while Some(&TokenKind::Operators(Operation::Comma)) == self.tokens.peek().map(|t| &t.kind) {
+                        loop{
+                            self.tokens.next();
                             the_args.push(self.expression(0.0));
+                            if Some(&TokenKind::Operators(Operation::Comma)) == self.tokens.peek().map(|t| &t.kind)
+                            {}else {
+                                break;
+                            }
                         }
 
                         let current = Expr::Call { name:s.clone() , args: the_args };

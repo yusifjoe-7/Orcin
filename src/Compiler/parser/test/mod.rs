@@ -1,2 +1,2 @@
 #[cfg(test)]
-pub mod scanner_test;
+pub mod parser_test;
