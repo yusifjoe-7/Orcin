@@ -1,5 +1,7 @@
+use std::any::Any;
+
 use inkwell::{
-    FloatPredicate, IntPredicate, builder::Builder, context::Context, module::Module, values::{BasicValueEnum, FloatValue, IntValue},
+    FloatPredicate, IntPredicate, builder::Builder, context::Context, module::Module, types::VoidType, values::{BasicMetadataValueEnum, BasicValueEnum, FloatValue, IntValue},
 };
 
 use crate::Compiler::{lexer::tokens::{Operation, Value}, parser::expression::Expr};
@@ -19,6 +21,44 @@ impl<'ctx> CodeGenerator<'ctx> {
             builder: context.create_builder(),
         }
     }
+
+        fn handle_call(&self, name: &str, args: &Vec<Expr>)-> BasicValueEnum<'ctx>  {
+            let call_args: Vec<BasicMetadataValueEnum> = args
+            .into_iter()
+            .map(|a| self.compile_expr(&a).into())
+            .collect();
+            let name = match name {
+                "print" => match call_args[0] {
+                BasicMetadataValueEnum::IntValue(int_val) =>{
+                    if(int_val.get_type().get_bit_width() == 1){
+                        "print_bool_value"
+                    }else{
+                        "print_int_value"
+                    }
+                },
+                BasicMetadataValueEnum::FloatValue(_) => "print_float_value",
+
+                t => unreachable!("you shoud not get the value {:?}", t)
+                
+            },
+            _ => todo!()
+            };
+
+            let function = self
+                .module
+                .get_function(name)
+                .unwrap_or_else(|| panic!("undefined function `{}`", name));
+
+
+            let call = self
+                .builder
+                .build_call(function, &call_args, "")
+                .unwrap();
+
+            self.context.i32_type().const_zero().into()
+
+    }
+    
 
     fn hundle_bin_int(&self, l:IntValue<'ctx>, r:IntValue<'ctx>, op:&Operation) -> BasicValueEnum<'ctx>{
         dbg!(l, r, op);
@@ -157,7 +197,7 @@ fn handle_cmp_int(
     pub fn compile_expr(&self, expr:&Expr) -> BasicValueEnum<'ctx>{
         
         match expr {
-            Expr::Atom(value) => {
+            Expr::Literals(value) => {
                 match value {
                     Value::Float(f) => {
                         self.context
@@ -177,6 +217,7 @@ fn handle_cmp_int(
                     .const_int(*b as u64, true)
                     .into()
                     },
+                    
 
                     t => unreachable!("you reached unreachable value {:?}", t)
                 }
@@ -217,7 +258,9 @@ fn handle_cmp_int(
                 
 
                 
-            }
+            },
+            Expr::Identifiers(i) => todo!(),
+            Expr::Call { name, args } => {self.handle_call(name, args)}
         }
 
     }

@@ -31,7 +31,7 @@ impl Parser {
 
 
             let mut l = match self.tokens.next().map(|t| t.kind) {
-           Some(TokenKind::Literals(value)) => Expr::Atom(value),
+           Some(TokenKind::Literals(value)) => Expr::Literals(value),
            Some(TokenKind::Operators(Operation::LParen))=> {
                 let lhs = self.expression(0.0);
                 assert_eq!(self.tokens.next().unwrap().kind, TokenKind::Operators(Operation::RParen));
@@ -44,6 +44,33 @@ impl Parser {
             let op = match self.tokens.peek().map(|t| &t.kind) {
                 Some(TokenKind::EOF) => break,
                 Some(TokenKind::Operators(Operation::RParen)) => break,
+                Some(TokenKind::Operators(Operation::Comma)) => break,
+
+                Some(TokenKind::Operators(Operation::LParen)) => {
+                    if let Expr::Identifiers(s)= &l{
+
+                        let mut the_args = Vec::new();
+
+
+                        while Some(&TokenKind::Operators(Operation::Comma)) == self.tokens.peek().map(|t| &t.kind) {
+                            the_args.push(self.expression(0.0));
+                        }
+
+                        let current = Expr::Call { name:s.clone() , args: the_args };
+
+                        if self.tokens.peek().map(|t| &t.kind) == Some(&TokenKind::Operators(Operation::RParen)){
+                            return current
+                        }else{
+                            panic!("expect )")
+                        }
+
+
+                        
+                    }else {
+                        panic!("cannot find the Identifiers");
+                    }
+                }
+
                 Some(TokenKind::Operators(x)) => x,
                 t => panic!("Bad Token 2 {:?}", t)
             };

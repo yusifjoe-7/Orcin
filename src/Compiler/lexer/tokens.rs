@@ -41,5 +41,6 @@ pub enum Operation {
     LessEqual,
     MoreEqual,
     Less,
-    More
+    More,
+    Comma
 }

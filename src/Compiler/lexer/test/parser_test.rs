@@ -8,9 +8,9 @@ fn test3() {
 
     assert_eq!(p.expression(0.0),
         Expr::Binary{
-             left:Box::new(Expr::Atom(Value::Int(1))),
+             left:Box::new(Expr::Literals(Value::Int(1))),
              op: crate::Compiler::lexer::tokens::Operation::DouEqual,
-             right: Box::new(Expr::Atom(Value::Int(1))),
+             right: Box::new(Expr::Literals(Value::Int(1))),
         }
              
     );

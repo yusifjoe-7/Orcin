@@ -43,6 +43,11 @@ impl Scanner {
         self.column += d.len() - 1;
     }
 
+
+    fn handle_string(&mut self, s: String){
+       self.token_push(TokenKind::Identifiers(s));
+    }
+
     pub fn scan_tokens(mut self, data: &str) -> Vec<Token>{
         let mut data = data.chars().peekable();
         
@@ -59,6 +64,7 @@ impl Scanner {
                     }
                     self.numbs(buf);
                 },
+                ',' => self.token_push(TokenKind::Operators(Operation::Comma)),
 
                 
                 ' ' => self.column += 1,
@@ -96,6 +102,15 @@ impl Scanner {
 
                 '(' => self.token_push(TokenKind::Operators(Operation::LParen)),
                 ')' => self.token_push(TokenKind::Operators(Operation::RParen)),
+
+
+                'A'..='z' => {
+                    let mut buf = String::from(c);
+                    while let Some(c) = data.next_if(|c| c.is_ascii_alphabetic()) {
+                        buf.push(c);
+                    }
+                    self.handle_string(buf);
+                },
                 _ => panic!("unkown token {c}")
             }
         }
