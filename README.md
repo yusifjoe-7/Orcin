@@ -1,12 +1,10 @@
 # Orcin
 
-Orcin is an educational compiler project written in Rust, currently transitioning from a bytecode-based virtual machine to an LLVM-based compiler.
+Orcin is an experimental programming language and compiler written in Rust.
 
-The project focuses on exploring compiler development concepts, including parsing, abstract syntax trees (AST), LLVM IR generation, and eventually native machine code generation.
+The project started as a bytecode-based virtual machine and is now transitioning into an LLVM-based compiler capable of generating **native machine code**.
 
-> **Note:** The project is currently in an early stage of LLVM integration. It can generate LLVM IR from an AST, but native machine code generation and execution are not implemented yet.
-
----
+Orcin is primarily a learning project focused on exploring compiler development, from parsing and AST construction to LLVM IR generation and native code execution.
 
 ## Current Features
 
@@ -16,60 +14,61 @@ The project focuses on exploring compiler development concepts, including parsin
 - Comparison operations.
 - Integer and floating-point values.
 - Boolean values.
-- LLVM IR generation from AST.
+- Variable declarations.
+- Variable usage in expressions.
+- Built-in `print` function.
+- LLVM IR generation.
+- Native machine code generation.
 
----
-
-## Supported Value Types
-
-```rust
-pub enum Value {
-    Int(i32),
-    Float(f64),
-    Bool(bool),
-}
-```
-
----
-
-## Supported Operations
+## Example
 
 ```rust
-pub enum Operation {
-    Plus,
-    Minus,
-    Slash,
-    Star,
-    LParen,
-    RParen,
-    Equal,
-    DouEqual,
-    NotEqual,
-    LessEqual,
-    MoreEqual,
-    Less,
-    More,
-}
+let x = 2.2 + 2.4;
+print(x);
+
+let y = 4 == 9;
+print(y);
 ```
 
----
+Output:
 
-## Current Development
-
-Orcin is transitioning to an LLVM-based compilation pipeline. The current implementation generates LLVM IR from the AST:
-
-```rust
-let result = compiler.compile(&AST);
-
-dbg!(result);
+```text
+4.60
+False
 ```
 
-*Native machine code generation is a planned next step.*
+## Compilation
 
----
+Orcin currently generates native object files that can be linked using Clang.
+
+```bash
+clang io.o output.o -o program
+./program
+```
+
+This produces a standalone native executable.
 
 ## Project Status
 
-Orcin is an ongoing educational project. Its implementation and architecture are still evolving as new compiler concepts are explored.
+<escape>Orcin is currently in an experimental and unstable stage.</escape>
 
-The transition to LLVM does not mean the existing language features have been rewritten or removed. The main change so far is the compilation and execution approach, moving away from the previous bytecode VM architecture.
+The compiler can generate native machine code and execute programs, but there are still many unexpected behaviors, bugs, and limitations.
+
+The current implementation is not well-organized, and error handling is still missing or incomplete.
+
+These are known areas for improvement, not the focus of the current development stage.
+
+### What's Next?
+
+The next development phase will focus on:
+
+- Improving the overall project architecture and code organization.
+- Implementing proper error handling.
+- Fixing unexpected behaviors and existing bugs.
+- Improving compiler reliability and stability.
+
+## Motivation
+
+Orcin is a hands-on journey into compiler development, LLVM, and low-level programming.
+
+The goal is not just to build a programming language, but to understand how compilers work by building one step by step.
