@@ -45,7 +45,11 @@ impl Scanner {
 
 
     fn handle_string(&mut self, s: String){
-       self.token_push(TokenKind::Identifiers(s));
+        match s.as_str() {
+           "let" => self.token_push(TokenKind::Let),
+            _ => self.token_push(TokenKind::Identifiers(s))
+        }
+       
     }
 
     pub fn scan_tokens(mut self, data: &str) -> Vec<Token>{
@@ -65,6 +69,7 @@ impl Scanner {
                     self.numbs(buf);
                 },
                 ',' => self.token_push(TokenKind::Operators(Operation::Comma)),
+                ';' => self.token_push(TokenKind::Semicolon),
 
                 
                 ' ' => self.column += 1,
@@ -75,7 +80,7 @@ impl Scanner {
                     if let Some(x) = data.peek() {
                         match x {
                            '=' => {self.token_push(TokenKind::Operators(Operation::DouEqual)); self.column +=1; data.next();}, 
-                           _ => continue
+                           _ => {self.token_push(TokenKind::Operators(Operation::Equal)); self.column +=1}
                         }
                     }
                 },

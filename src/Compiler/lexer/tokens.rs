@@ -13,6 +13,8 @@ pub enum TokenKind{
     Identifiers(String),
     Literals(Value),
     Operators(Operation),
+    Let,
+    Semicolon,
     EOF,
 }
 

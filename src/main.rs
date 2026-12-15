@@ -7,6 +7,7 @@ use std::io;
 use clap;
 use inkwell::context::Context;
 use orcin::Compiler;
+use orcin::Compiler::backend::file_gen::generate_object_file;
 use orcin::Compiler::code_gen::master::CodeGenerator;
 use orcin::Compiler::parser::parsing::Parser;
 
@@ -31,13 +32,25 @@ fn main() -> io::Result<()> {
 
     let main_context = Context::create();
 
-    let compiler = CodeGenerator::new(&main_context, "main");
+    
 
-    let mut parser = Parser::new(data);
-    let AST = parser.expression(0.0);
-    let result = compiler.compile(&AST);
+    let mut parser = Parser::new(data, &main_context);
 
-    dbg!(result);
+    parser.parse();
+    parser.compiler.builder
+        .build_return(Some(
+            &parser.compiler.context.i32_type().const_zero()
+        ))
+        .unwrap();
+
+    dbg!("we got there");
+
+    let res = generate_object_file(parser.compiler.get_module());
+
+    if let Err(s) = dbg!(res){
+        println!("s")
+    }
+
 
     Ok(())
 

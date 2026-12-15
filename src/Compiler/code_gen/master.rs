@@ -1,15 +1,16 @@
-use std::any::Any;
+use std::{any::Any, collections::HashMap};
 
 use inkwell::{
-    FloatPredicate, IntPredicate, builder::Builder, context::Context, module::Module, types::VoidType, values::{BasicMetadataValueEnum, BasicValueEnum, FloatValue, IntValue},
+    FloatPredicate, IntPredicate, builder::Builder, context::Context, module::Module, types::VoidType, values::{BasicMetadataValueEnum, BasicValueEnum, FloatValue, IntValue, PointerValue},
 };
 
-use crate::Compiler::{lexer::tokens::{Operation, Value}, parser::expression::Expr};
+use crate::Compiler::{code_gen::Variable::{Variable, VariableType}, lexer::tokens::{Operation, Value}, parser::expression::Expr};
 
 pub struct CodeGenerator<'ctx> {
-    context: &'ctx Context,
-    module: Module<'ctx>,
-    builder: Builder<'ctx>
+    pub context: &'ctx Context,
+    pub module: Module<'ctx>,
+    pub builder: Builder<'ctx>,
+    pub variables: HashMap<String, Variable<'ctx>>,
 }
 
 
@@ -19,10 +20,66 @@ impl<'ctx> CodeGenerator<'ctx> {
             context,
             module: context.create_module(module_name),
             builder: context.create_builder(),
+            variables: HashMap::new()
         }
     }
+    pub fn set_up(& self){
+        let i32_type = self.context.i32_type();
+        let fn_type = i32_type.fn_type(&[], false);
+        let function = self.module.add_function("main", fn_type, None);
+        let entry = self.context.append_basic_block(function, "entry");
+        self.builder.position_at_end(entry);
+    }
+    pub fn get_module(&self)-> &Module<'ctx>{
+        &self.module
+    }
+
+    fn declare_runtime_functions(&self) {
+    // print_int_value(int32_t value)
+    let print_int_type = self.context
+        .void_type()
+        .fn_type(
+            &[self.context.i32_type().into()],
+            false,
+        );
+
+    self.module.add_function(
+        "print_int_value",
+        print_int_type,
+        None,
+    );
+
+    // print_bool_value(bool value)
+    let print_bool_type = self.context
+        .void_type()
+        .fn_type(
+            &[self.context.bool_type().into()],
+            false,
+        );
+
+    self.module.add_function(
+        "print_bool_value",
+        print_bool_type,
+        None,
+    );
+
+    // print_float_value(double value)
+    let print_float_type = self.context
+        .void_type()
+        .fn_type(
+            &[self.context.f64_type().into()],
+            false,
+        );
+
+    self.module.add_function(
+        "print_float_value",
+        print_float_type,
+        None,
+    );
+}
 
         fn handle_call(&self, name: &str, args: &Vec<Expr>)-> BasicValueEnum<'ctx>  {
+            self.declare_runtime_functions();
             let call_args: Vec<BasicMetadataValueEnum> = args
             .into_iter()
             .map(|a| self.compile_expr(&a).into())
@@ -43,16 +100,17 @@ impl<'ctx> CodeGenerator<'ctx> {
             },
             _ => todo!()
             };
+            dbg!(&call_args);
 
             let function = self
                 .module
                 .get_function(name)
-                .unwrap_or_else(|| panic!("undefined function `{}`", name));
+                .unwrap();
 
 
             let call = self
                 .builder
-                .build_call(function, &call_args, "")
+                .build_call(dbg!(function), &call_args, "")
                 .unwrap();
 
             self.context.i32_type().const_zero().into()
@@ -64,8 +122,8 @@ impl<'ctx> CodeGenerator<'ctx> {
         dbg!(l, r, op);
         match op {
                     Operation::Plus => {
-                        self.builder
-                            .build_int_add(l, r, "add")
+                        dbg!(self.builder
+                            .build_int_add(l, r, "add"))
                             .unwrap()
                             .into()
                     }
@@ -180,18 +238,6 @@ fn handle_cmp_int(
             .into()
     }
 
-    pub fn compile(&self, ast: &Expr) -> BasicValueEnum<'ctx> {
-        let i32_type = self.context.i32_type();
-        let fn_type = i32_type.fn_type(&[], false);
-        let function = self.module.add_function("main", fn_type, None);
-        let entry = self.context.append_basic_block(function, "entry");
-        self.builder.position_at_end(entry);
-
-        let value = self.compile_expr(ast);
-
-        self.builder.build_return(Some(&value)).unwrap();
-        value
-    }
 
 
     pub fn compile_expr(&self, expr:&Expr) -> BasicValueEnum<'ctx>{
@@ -259,9 +305,41 @@ fn handle_cmp_int(
 
                 
             },
-            Expr::Identifiers(i) => todo!(),
+            Expr::Identifiers(i) => self.compile_identifier(i.as_str()),
             Expr::Call { name, args } => {self.handle_call(name, args)}
         }
 
     }
+
+    pub fn compile_identifier(&self, name: &str) -> BasicValueEnum<'ctx> {
+    let var = self.variables
+        .get(name)
+        .expect("Undefined variable");
+
+    match var.ty {
+        VariableType::Int => {
+            self.builder.build_load(
+                self.context.i32_type(),
+                var.ptr,
+                name
+            ).unwrap()
+        }
+
+        VariableType::Float => {
+            self.builder.build_load(
+                self.context.f64_type(),
+                var.ptr,
+                name
+            ).unwrap()
+        }
+
+        VariableType::Bool => {
+            self.builder.build_load(
+                self.context.bool_type(),
+                var.ptr,
+                name
+            ).unwrap()
+        }
+    }
+}
 }
