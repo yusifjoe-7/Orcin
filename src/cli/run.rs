@@ -56,7 +56,10 @@ pub fn run_project() -> std::io::Result<()>{
         .unwrap();
 
 
-    let res = generate_object_file(parser.compiler.get_module());
+   if let Err(e) = generate_object_file(parser.compiler.get_module()) {
+    eprintln!("object generation failed: {e}");
+    std::process::exit(1);
+}
 
     linking();
     execute();

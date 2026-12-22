@@ -21,13 +21,13 @@ impl<'ctx>  Parser<'ctx> {
 
     fn vars(&mut self){
         self.tokens.next();
-        if let Some(TokenKind::Identifiers(i))  = dbg!(self.tokens.next().map(|t| t.kind)){
+        if let Some(TokenKind::Identifiers(i))  = self.tokens.next().map(|t| t.kind){
             if let Some(TokenKind::Operators(Operation::Equal))  = self.tokens.next().map(|t| t.kind){
                 let expr = self.expression(0.0);
                 if self.tokens.peek().map(|t| &t.kind) != Some(&TokenKind::Semicolon){
                     panic!("expect: ;")
                 }
-                self.compiler.define_var(i, dbg!(&expr));
+                self.compiler.define_var(i, &expr);
             }else {
                 panic!("expect: =")
             }
@@ -42,10 +42,10 @@ impl<'ctx>  Parser<'ctx> {
     fn expr(&mut self){
         let exp = self.expression(0.0);
         self.tokens.next_if(|x| x.kind != TokenKind::Semicolon);
-        if dbg!(self.tokens.peek().map(|t| &t.kind)) != Some(&TokenKind::Semicolon){
+        if self.tokens.peek().map(|t| &t.kind) != Some(&TokenKind::Semicolon){
             panic!("expect: ;")
         }else {
-            self.compiler.compile_expr(dbg!(&exp));
+            self.compiler.compile_expr(&exp);
         }
          self.tokens.next();
     }

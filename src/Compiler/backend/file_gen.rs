@@ -58,7 +58,7 @@ pub fn generate_object_file(
         .write_to_file(
             module,
             FileType::Object,
-            Path::new("output.o"),
+            Path::new("./build/obj/output.o"),
         )
         .map_err(|e| e.to_string())?;
 

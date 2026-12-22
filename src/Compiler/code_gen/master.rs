@@ -100,7 +100,7 @@ impl<'ctx> CodeGenerator<'ctx> {
             },
             _ => todo!()
             };
-            dbg!(&call_args);
+            &call_args;
 
             let function = self
                 .module
@@ -110,7 +110,7 @@ impl<'ctx> CodeGenerator<'ctx> {
 
             let call = self
                 .builder
-                .build_call(dbg!(function), &call_args, "")
+                .build_call(function, &call_args, "")
                 .unwrap();
 
             self.context.i32_type().const_zero().into()
@@ -119,11 +119,11 @@ impl<'ctx> CodeGenerator<'ctx> {
     
 
     fn hundle_bin_int(&self, l:IntValue<'ctx>, r:IntValue<'ctx>, op:&Operation) -> BasicValueEnum<'ctx>{
-        dbg!(l, r, op);
+        (l, r, op);
         match op {
                     Operation::Plus => {
-                        dbg!(self.builder
-                            .build_int_add(l, r, "add"))
+                        self.builder
+                            .build_int_add(l, r, "add")
                             .unwrap()
                             .into()
                     }

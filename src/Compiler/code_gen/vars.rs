@@ -7,7 +7,7 @@ use crate::Compiler::{code_gen::{Variable::{Variable, VariableType}, master::Cod
 
 impl<'ctx> CodeGenerator<'ctx> {
   pub fn define_var(&mut self, name: String, ast: &Expr) {
-    let value = dbg!(self.compile_expr(ast));
+    let value = self.compile_expr(ast);
     let (ptr, ty) = match value {
        BasicValueEnum::IntValue(v) => {
     let llvm_ty = v.get_type();
@@ -16,7 +16,7 @@ impl<'ctx> CodeGenerator<'ctx> {
         .build_alloca(llvm_ty, &name)
         .unwrap();
 
-    let ty = match dbg!(llvm_ty.get_bit_width()) {
+    let ty = match llvm_ty.get_bit_width() {
         1 => VariableType::Bool,
         32 => VariableType::Int,
         bits => panic!("Unsupported integer type: i{bits}"),
