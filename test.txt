@@ -1,5 +1,0 @@
-let x = 2.2 + 2.4;
-print(x);
-
-let y = 4 == 9;
-print(y);
